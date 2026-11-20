@@ -5,6 +5,7 @@ import { Section, Rows, Figures, Facts, ClosingCall, Button } from "./components
 import FaqBlock, { type QA } from "./components/FaqBlock";
 import { CONTACT } from "@/lib/contact";
 import PageDates from "@/app/components/PageDates";
+import { MONTHLY_LIVE } from "@/app/monthly/release";
 
 export const metadata: Metadata = {
   title: { absolute: "AI and software in Tuscaloosa, Alabama, Purcell Ventures" },
@@ -150,6 +151,7 @@ export default function Home() {
           <Button href="/portfolio" ghost>See the portfolio</Button>
           <Link className="ui-link" href="/case-studies">Case studies</Link>
           <Link className="ui-link" href="/agentic-ai">The AI agents that run outreach</Link>
+          {MONTHLY_LIVE && <Link className="ui-link" href="/monthly">Purcell Ventures Monthly, the company magazine</Link>}
         </div>
       </Section>
 

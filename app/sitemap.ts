@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { TRADES } from "./ai-for/trades";
+import { MONTHLY_LIVE, ISSUE_1_PUBLISHED } from "./monthly/release";
 
 const BASE = "https://purcellventures.co";
 
@@ -52,6 +53,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Hub and service pages added 9 Nov 2026. Each exists, carries its own canonical and
     // has no noindex, so leaving it out was a discovery gap.
     { url: `${BASE}/blog`, lastModified: new Date("2026-11-09T00:00:00Z"), changeFrequency: "weekly", priority: 0.8 },
+
+    // Purcell Ventures Monthly. Listed only once app/monthly/release.ts flips MONTHLY_LIVE,
+    // because until then both pages are noindex, and a noindex URL in the sitemap is the
+    // contradiction described at the top of this file.
+    ...(MONTHLY_LIVE ? [
+      { url: `${BASE}/monthly`, lastModified: new Date(`${ISSUE_1_PUBLISHED}T00:00:00Z`), changeFrequency: "monthly" as const, priority: 0.8 },
+      { url: `${BASE}/monthly/2026-12`, lastModified: new Date(`${ISSUE_1_PUBLISHED}T00:00:00Z`), changeFrequency: "yearly" as const, priority: 0.7 },
+    ] : []),
     { url: `${BASE}/sites`, lastModified: new Date("2026-11-09T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/portfolio`, lastModified: new Date("2026-11-09T00:00:00Z"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/digital/tools`, lastModified: new Date("2026-11-09T00:00:00Z"), changeFrequency: "monthly", priority: 0.7 },

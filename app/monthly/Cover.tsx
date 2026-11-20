@@ -5,15 +5,21 @@ import { ISSUE, type CoverVariant } from "./covers";
 // identically as a thumbnail, in the issue, and at full size for the PNG export.
 
 export default function Cover({ c, priority = false }: { c: CoverVariant; priority?: boolean }) {
-  const vars = {
+  const vars: Record<string, string | number> = {
     "--mc-ink": c.ink,
     "--mc-accent": c.accent,
     "--mc-paper": c.paper ?? "#0b0a09",
     "--mc-pos": c.photoPosition,
-  } as CSSProperties;
+  };
+  if (c.photoFilter) vars["--mc-filter"] = c.photoFilter;
+  // Only the edges a cover sets override its layout's scrim defaults.
+  for (const edge of ["top", "right", "bottom", "left"] as const) {
+    const v = c.scrim?.[edge];
+    if (v !== undefined) vars[`--s-${edge}`] = v;
+  }
 
   return (
-    <figure className={`mc mc--${c.layout}`} style={vars} aria-label={`Cover of Purcell Ventures Monthly, Issue ${ISSUE.number}`}>
+    <figure className={`mc mc--${c.layout}`} style={vars as CSSProperties} aria-label={`Cover of Purcell Ventures Monthly, Issue ${ISSUE.number}`}>
       <div className="mc__photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={c.photo} alt={c.alt} loading={priority ? "eager" : "lazy"} decoding="async" />

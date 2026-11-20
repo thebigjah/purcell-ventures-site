@@ -9,6 +9,8 @@ export const HIDE_CHROME_ON = ["/logos", "/patterns", "/brand", "/print", "/qr",
 
 // Grouped the way the homepage map is: what I do, the proof, what you can learn, who I
 // am. Each group opens a menu on hover. Blog is one destination, so it stays a link.
+import { MONTHLY_LIVE } from "@/app/monthly/release";
+
 type Item = { href: string; label: string };
 const MENUS: { label: string; items: Item[] }[] = [
   { label: "Services", items: [
@@ -23,6 +25,8 @@ const MENUS: { label: string; items: Item[] }[] = [
   { label: "Proof", items: [
     { href: "/portfolio", label: "Portfolio" },
     { href: "/case-studies", label: "Case studies" },
+    // The magazine appears once app/monthly/release.ts flips MONTHLY_LIVE.
+    ...(MONTHLY_LIVE ? [{ href: "/monthly", label: "Monthly magazine" }] : []),
     { href: "/team", label: "The AI team" },
     { href: "/resume", label: "Résumé" },
   ] },

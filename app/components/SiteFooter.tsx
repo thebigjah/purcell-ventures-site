@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CONTACT } from "@/lib/contact";
 import { HIDE_CHROME_ON } from "./SiteNav";
+import { MONTHLY_LIVE } from "@/app/monthly/release";
 
 // The footer is where most internal links to the person live: /who, /team and /resume
 // were reachable from almost nowhere before it existed. rel="me" on the profiles is the
@@ -31,6 +32,7 @@ const COLS: { title: string; links: { href: string; label: string; rel?: string 
       { href: "/courses", label: "Courses" },
       { href: "/shop", label: "Shop" },
       { href: "/blog", label: "Blog" },
+      ...(MONTHLY_LIVE ? [{ href: "/monthly", label: "Purcell Ventures Monthly" }] : []),
     ],
   },
   {

@@ -3,26 +3,45 @@
 // Everything on a cover comes from this file. To make a new cover:
 //   1. Put the photo in public/monthly/photos/ (approved portraits only).
 //   2. Copy one entry in COVERS, give it a new id, and change photo, alt, photoPosition,
-//      layout, colours, lead and lines.
+//      layout, colours, scrim, lead and lines.
 //   3. Open /monthly/covers to see every cover side by side, or /monthly/covers/<id> to see
 //      one cover filling the window (that page is what the PNG renderer screenshots).
 //   4. To make it the cover of the issue, set ISSUE.coverId to its id.
+//   5. Re-render: scripts/render-monthly-covers.sh <out-dir> http://localhost:3000
+//      (SCALE=2 for 2160x2880 PNGs). It also rewrites the share card
+//      public/monthly/og-issue-<n>.png from the issue cover, so commit that file too.
+//
+// SWAPPING IN A NEW PHOTO (the Soul ID regenerations): any size and aspect works, because
+// the photo fills the cover with object-fit: cover. Best results:
+//   - 3:4 portrait (the cover is 3:4), at least 1620x2160, ideally 2048 tall or more.
+//     A 2K JPEG exported around quality 82 lands near 0.5 to 1 MB.
+//   - Keep the same filename to swap in place, or point `photo` at the new file.
+//   - Set photoPosition to the face if the new crop moves it, then check the scrim: a
+//     brighter background needs higher scrim numbers where the cover lines sit.
 //
 // Layouts (the masthead and the type move, the photo always fills the cover):
 //   crown    masthead across the top, lines down the left, lead at the bottom
+//   base     masthead across the top, lead and a row of three lines along the bottom
 //   spine    masthead runs up the left edge, lead in the top right, lines at the bottom
 //   footing  masthead along the bottom, lead and lines stacked in the top left
 //   frame    paper border, masthead on the paper, photo inset, lead and lines under it
 //   banner   solid colour band across the top with the masthead, lead and lines at the bottom
 //
-// photoPosition is CSS object-position: "50% 30%" keeps the point 50% across and 30% down
-// in view when the layout crops the photo. Only "frame" crops much, the others are 3:4 like
-// the photos.
+// scrim darkens the photo under the type, 0 (none) to 1 (black), at each edge. Each layout
+// has defaults, and any number set here overrides that edge. photoFilter is a CSS filter
+// for the whole photo, such as "brightness(0.9) contrast(1.1)".
 //
 // Cover copy follows the house writing rules: every line must match a piece in the issue,
-// no slogans, no em dashes or semicolons.
+// no em dashes or semicolons.
 
-export type CoverLayout = "crown" | "spine" | "footing" | "frame" | "banner";
+export type CoverLayout = "crown" | "base" | "spine" | "footing" | "frame" | "banner";
+
+export interface CoverScrim {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
+}
 
 export interface CoverLine {
   kicker: string;
@@ -43,6 +62,8 @@ export interface CoverVariant {
   accent: string;
   /** Ground colour for the frame border and the banner band. */
   paper?: string;
+  scrim?: CoverScrim;
+  photoFilter?: string;
   lead: CoverLine;
   lines: CoverLine[];
 }
@@ -56,23 +77,52 @@ export const ISSUE = {
 
 // The lines for Issue 1. Each one points at a piece in app/monthly/2026-12/page.tsx.
 const L = {
-  letter: { kicker: "From the founder", text: "Nineteen months of Purcell Ventures" },
-  redPencil: { kicker: "Red Pencil", text: "An editor that finds the habits of AI writing" },
-  rufus: { kicker: "Rufus Rideshare", text: "A student ride app, now on the App Store" },
+  letter: { kicker: "From the founder", text: "Elijah Purcell, nineteen months in" },
+  redPencil: { kicker: "Red Pencil", text: "The editor that hunts the tells of AI writing" },
+  rufus: { kicker: "Rufus Rideshare", text: "From one student\u2019s request to the App Store" },
   press: { kicker: "The Press", text: "Fourteen papers and the AI desk that writes them" },
-  agents: { kicker: "AI agents", text: "The small business jobs that suit one" },
+  agents: { kicker: "AI agents", text: "The first job to hand one" },
 };
 
 export const COVERS: CoverVariant[] = [
   {
     id: "doorway",
-    label: "Crown. Black and white doorway, masthead over the ceiling.",
+    label: "Crown, the issue cover. Doorway, lines down the darkened left wall.",
     photo: "/monthly/photos/112-doorway.jpg",
     alt: "Elijah Purcell in a dark hallway with daylight behind him, in black and white",
     photoPosition: "50% 50%",
     layout: "crown",
-    ink: "#f4efe4",
-    accent: "#e3bd6a",
+    ink: "#f6f1e6",
+    accent: "#f0c879",
+    scrim: { top: 0.62, left: 0.86, bottom: 0.9 },
+    photoFilter: "contrast(1.04)",
+    lead: L.letter,
+    lines: [L.redPencil, L.rufus, L.press],
+  },
+  {
+    id: "doorway-base",
+    label: "Base. Doorway, lead and a row of three lines across the dark coat at the bottom.",
+    photo: "/monthly/photos/112-doorway.jpg",
+    alt: "Elijah Purcell in a dark hallway with daylight behind him, in black and white",
+    photoPosition: "50% 30%",
+    layout: "base",
+    ink: "#f6f1e6",
+    accent: "#f0c879",
+    scrim: { top: 0.62, bottom: 0.94 },
+    photoFilter: "contrast(1.04)",
+    lead: L.letter,
+    lines: [L.redPencil, L.rufus, L.press],
+  },
+  {
+    id: "doorway-frame",
+    label: "Frame. Doorway inset on a paper border, every line printed on paper.",
+    photo: "/monthly/photos/112-doorway.jpg",
+    alt: "Elijah Purcell in a dark hallway with daylight behind him, in black and white",
+    photoPosition: "50% 34%",
+    layout: "frame",
+    ink: "#16120d",
+    accent: "#7a5216",
+    paper: "#efe8d8",
     lead: L.letter,
     lines: [L.redPencil, L.rufus, L.press],
   },
