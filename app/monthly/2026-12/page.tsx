@@ -182,8 +182,8 @@ export default function IssuePage() {
               on the state of the company and our projects.
             </p>
             <p>
-              This fall I&apos;m proud of Rufus and of Swipr. I&apos;m proud of my LinkedIn, of elijahpurcell.com, of the updated
-              Purcell Ventures website, and of my work with my dad.
+              This fall I&apos;m proud of Rufus and of Swipr, now in beta. I&apos;m proud of my LinkedIn, of elijahpurcell.com, of
+              the updated Purcell Ventures website, and of the platform I&apos;m building with my dad.
             </p>
             <p>
               Inside: Red Pencil, the editor we are building to catch the habits of AI writing. Rufus Rideshare, our first App
@@ -322,7 +322,7 @@ export default function IssuePage() {
               written answers and refuses to publish one that does not match.
             </p>
             <p>
-              Purcell Ventures appears in its own papers only when the story calls for it, and each time the issue says
+              Purcell Ventures appears in its own papers only when the story calls for it. Each time, the issue says
               &ldquo;Purcell Ventures, which publishes this paper.&rdquo; The Press allows twelve such mentions a quarter across all
               fourteen titles, never in a headline. Each title explains who writes it on its own page, and corrections run at the
               top of the next issue.
