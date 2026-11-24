@@ -50,7 +50,7 @@ const PIECES: Piece[] = [
     id: "letter",
     kicker: "From the founder",
     title: "Nineteen months in",
-    stand: "Elijah Purcell on what Purcell Ventures builds, and the 57 AI agents that help him build it.",
+    stand: "Elijah Purcell on why he started Purcell Ventures, what it builds, and what this magazine is for.",
     by: "Elijah Purcell",
   },
   {
@@ -161,21 +161,29 @@ export default function IssuePage() {
         <div className="mi-body">
           <div className="mi-text">
             {!MONTHLY_LIVE && (
-              <p className="mi-draft">Draft. Elijah Purcell rewrites this letter in his own words before release.</p>
+              <p className="mi-draft">Draft. Not released yet.</p>
             )}
             <p>
-              I filed Purcell Ventures in Georgia in April 2025 as Zultar LLC and renamed it in January 2026. We build AI systems
-              and custom software for small businesses, advise owners on where AI fits their work, and build websites when a
-              business needs one.
+              I started Purcell Ventures because I saw a need in my community. I see people who are more affluent, or better
+              equipped with technology, getting ahead of mom-and-pop business owners by brute force, shoving hard workers out of
+              markets they&apos;ve had a stake in for decades. That isn&apos;t right. But the world is changing, and someone keeping
+              inventory with pen and paper just can&apos;t keep up anymore. I&apos;m trying to use the skills and gifts God has
+              given me to give everyone the same advantage, so no one falls behind.
             </p>
             <p>
-              I run the company from Tuscaloosa, where I study psychology and data science in the Honors College at The
-              University of Alabama.
+              Purcell Ventures builds AI systems and custom software for small businesses, advises owners on where AI fits their
+              work, and builds websites when a business needs one. I filed the company in Georgia in April 2025, and I run it
+              from Tuscaloosa, where I study psychology and data science in the Honors College at The University of Alabama. The
+              company runs on COSMIC, a team of 57 AI agents I built. Four of them write for Purcell Ventures Press, and they
+              drafted the features in this issue. I edit and approve every piece before it goes out.
             </p>
             <p>
-              The company runs on COSMIC, a team of 57 AI agents I built. Each one has a name, one job and limited access. Four of
-              them write for Purcell Ventures Press, and they drafted the features in this issue. I edit and approve every piece
-              before it goes out.
+              This magazine is for our followers, partners and anyone interested in what we do. Each issue brings you up to date
+              on the state of the company and our projects.
+            </p>
+            <p>
+              This fall I&apos;m proud of Rufus and of Swipr. I&apos;m proud of my LinkedIn, of elijahpurcell.com, of the updated
+              Purcell Ventures website, and of my work with my dad.
             </p>
             <p>
               Inside: Red Pencil, the editor we are building to catch the habits of AI writing. Rufus Rideshare, our first App
