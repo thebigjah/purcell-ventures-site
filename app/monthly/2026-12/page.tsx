@@ -23,7 +23,7 @@ import { issueGraph, OG_IMAGE } from "../seo";
 const PATH = `/monthly/${ISSUE.slug}`;
 const TITLE = `Purcell Ventures Monthly, Issue ${ISSUE.number}: Red Pencil, Rufus and the Press`;
 const DESCRIPTION =
-  "Issue 1 of Purcell Ventures Monthly, edited by Elijah Purcell: Red Pencil, the Rufus Rideshare app, Purcell Ventures Press and AI agents for small business.";
+  "Issue 1 of Purcell Ventures Monthly, edited by Elijah Purcell: Red Pencil, the Rufus Rideshare app, Purcell Ventures Press, AI agents for small business and the PV Card App Clip.";
 const OG_ALT = "Purcell Ventures Monthly, Issue 1 cover";
 
 export const metadata: Metadata = {
@@ -81,6 +81,13 @@ const PIECES: Piece[] = [
     stand: "An AI agent takes a goal and works through the steps itself, using accounts you connect to it. The best first jobs come up every week and end in a draft a person reads.",
     by: "Silas Sutton",
   },
+  {
+    id: "pv-card",
+    kicker: "PV Card",
+    title: "The checkmark that didn’t save",
+    stand: "People tapped Elijah Purcell’s NFC business card, saw his contact on their iPhone and pressed the checkmark. Nothing saved. Purcell Ventures built an App Clip so the same button does.",
+    by: "Wren Waverly",
+  },
 ];
 
 function Sources({ items }: { items: ReactNode[] }) {
@@ -108,7 +115,7 @@ function PieceHead({ p }: { p: Piece }) {
 
 export default function IssuePage() {
   const cover = coverById(ISSUE.coverId) ?? COVERS[0];
-  const [letter, redPencil, rufus, press, agents] = PIECES;
+  const [letter, redPencil, rufus, press, agents, pvCard] = PIECES;
 
   return (
     <main className="mi">
@@ -172,7 +179,8 @@ export default function IssuePage() {
             </p>
             <p>
               Inside: Red Pencil, the editor we are building to catch the habits of AI writing. Rufus Rideshare, our first App
-              Store release. The Press itself. And the first job worth handing an AI agent.
+              Store release. The Press itself. The first job worth handing an AI agent. And PV Card, which fixes the button
+              people kept pressing on my business card.
             </p>
             <p className="mi-sign">Elijah Purcell<span>Founder/CEO, Purcell Ventures LLC</span></p>
           </div>
@@ -368,6 +376,53 @@ export default function IssuePage() {
             <><Link href="/blog/what-is-an-ai-agent-small-business">What is an AI agent? Small business jobs that suit one</Link>, Purcell Ventures blog, 15 November 2026.</>,
             "Anthropic, AI Fluency framework.",
             <><Link href="/consulting">Purcell Ventures consulting</Link>.</>,
+          ]} />
+        </div>
+      </article>
+
+      {/* 06 PV CARD. Facts: ~/pv-card (README, UI test), purcellventures.co/c/elijah, App Store
+          Connect app 6838834740 submitted 24 Nov 2026. RE-CHECK the review status before release. */}
+      <article id="pv-card" className="ui-wrap mi-piece" aria-labelledby="pv-card-title">
+        <PieceHead p={pvCard} />
+        <div className="mi-body">
+          <div className="mi-text">
+            <p>
+              Elijah Purcell hands out a business card with an NFC chip inside. Hold an iPhone near it and the phone opens
+              purcellventures.co/card, which gives Safari his contact file. Safari shows the contact on a preview screen with a
+              blue checkmark in the corner.
+            </p>
+            <p>
+              People kept tapping the checkmark. On that screen it closes the preview, and the contact goes nowhere. The button
+              that saves it, Create New Contact, sits at the bottom, below his phone numbers, emails and links. A web page
+              can&apos;t change either button, because the preview screen belongs to iOS.
+            </p>
+            <h3>Apple&apos;s other contact screen</h3>
+            <p>
+              iOS has a second screen, the one the + button in the Contacts app opens. Its checkmark means Done, and Done saves.
+              A website can&apos;t open that screen, but an app can. On 24 November Purcell Ventures built PV Card, an iPhone app
+              with an App Clip, a small part of an app that iOS runs from a link or a tag without a download.
+            </p>
+            <p>
+              Tap the card and iOS shows Elijah&apos;s photo and an Open button. Open loads his details from purcellventures.co
+              and puts them on the New Contact screen, already filled in. The checkmark saves them. An automated test taps that
+              checkmark on an iPhone simulator and checks that the contact lands in Contacts.
+            </p>
+            <h3>Phones without the clip</h3>
+            <p>
+              Android phones and older iPhones still open a web page at the same address, with one Save contact button. On
+              Android it downloads the contact, and opening the file adds it to Contacts. A line under the button says so.
+            </p>
+            <h3>More than one card</h3>
+            <p>
+              The cards live in a list on the Purcell Ventures website, one entry per person, each at purcellventures.co/c/
+              followed by a short name. A new card needs a new entry and a new tag, and no app update. Purcell Ventures
+              submitted PV Card to Apple&apos;s App Review on 24 November 2026.
+            </p>
+          </div>
+          <Sources items={[
+            "PV Card source code and test results, Purcell Ventures, 24 November 2026.",
+            "Apple developer documentation for the Contacts framework: CNContactViewController, new-contact mode.",
+            <><a href="https://purcellventures.co/c/elijah" target="_blank" rel="noopener noreferrer">The web card</a> at purcellventures.co/c/elijah.</>,
           ]} />
         </div>
       </article>
