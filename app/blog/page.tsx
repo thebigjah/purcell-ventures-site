@@ -20,6 +20,22 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "turn-voice-memo-into-customer-update-with-ai",
+    title: "Turn a voice memo into a customer update with AI",
+    excerpt: "You can talk through a customer update on your phone and let AI turn it into a clean text message or Facebook post. Here is the process step by step, from the Notes app to the final fact check.",
+    date: "November 30, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
+    slug: "using-ai-to-find-what-your-website-is-missing",
+    title: "Using AI to find what your website is missing",
+    excerpt: "Your customers keep asking questions your website never answers. Here is how to use an AI chat tool to find those gaps and check its work before you change a page.",
+    date: "November 27, 2026",
+    readingTime: "4 min read",
+    category: "Guide",
+  },
+  {
     slug: "how-to-find-broken-links-small-business-website",
     title: "How to find broken links on a small business website",
     excerpt: "A dead Book now button turns away customers who already decided to book, and a redesign does nothing to fix it. Here is how to find broken links and dead pages with free tools and your phone.",
