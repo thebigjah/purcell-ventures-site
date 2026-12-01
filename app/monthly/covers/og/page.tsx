@@ -31,7 +31,7 @@ export default function OgCard() {
         <div className="og__text">
           <span className="og__house">Purcell Ventures Monthly</span>
           <span className="og__issue">Issue {ISSUE.number}, {ISSUE.dateLine}</span>
-          <span className="og__head">Red Pencil, Rufus Rideshare and the AI desk behind fourteen papers</span>
+          <span className="og__head">Red Pencil, Rufus Rideshare and the AI team behind fourteen papers</span>
           <span className="og__by">Edited by Elijah Purcell</span>
         </div>
       </div>

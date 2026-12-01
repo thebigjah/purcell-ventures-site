@@ -23,7 +23,7 @@ NUM=$(grep -oE '^  number: [0-9]+' "$ROOT/app/monthly/covers.ts" | grep -oE '[0-
 shoot() { # url out width height scale
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --no-first-run --no-default-browser-check \
     --user-data-dir="$PROFILE" --window-size="$3,$4" --force-device-scale-factor="$5" \
-    --virtual-time-budget=6000 --screenshot="$2" "$1" >/dev/null 2>&1
+    --virtual-time-budget=20000 --screenshot="$2" "$1" >/dev/null 2>&1
 }
 # Warm each route first so a dev server is not mid-compile at capture.
 for id in $IDS og; do curl -s -o /dev/null "$BASE/monthly/covers/$id"; done
