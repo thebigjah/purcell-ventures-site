@@ -80,7 +80,7 @@ const L = {
   letter: { kicker: "From the founder", text: "Elijah Purcell, nineteen months in" },
   redPencil: { kicker: "Red Pencil", text: "The editor that hunts the tells of AI writing" },
   rufus: { kicker: "Rufus Rideshare", text: "From one student\u2019s request to the App Store" },
-  press: { kicker: "The Press", text: "Fourteen papers and the AI desk that writes them" },
+  press: { kicker: "The Press", text: "Fourteen papers and the AI team that writes them" },
   agents: { kicker: "AI agents", text: "The first job to hand one" },
 };
 

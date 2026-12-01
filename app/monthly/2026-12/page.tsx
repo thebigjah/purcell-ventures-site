@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Cover from "../Cover";
 import { ISSUE, COVERS, coverById } from "../covers";
-import { FONT_CSS, COVER_CSS, ISSUE_CSS } from "../styles";
+import { FONT_CSS, COVER_CSS, ISSUE_CSS, SPREAD_CSS } from "../styles";
 import { MONTHLY_LIVE } from "../release";
 import { issueGraph, OG_IMAGE } from "../seo";
 
@@ -70,7 +70,7 @@ const PIECES: Piece[] = [
   {
     id: "press",
     kicker: "The Press",
-    title: "Fourteen papers and the AI desk that writes them",
+    title: "Fourteen papers and the AI team that writes them",
     stand: "Purcell Ventures Press started on 24 August 2026 with three titles. It now runs fourteen, drafted by an AI writing desk and edited by Elijah Purcell.",
     by: "Paige Pryor",
   },
@@ -92,24 +92,25 @@ const PIECES: Piece[] = [
 
 function Sources({ items }: { items: ReactNode[] }) {
   return (
-    <aside className="mi-side" aria-label="Sources">
-      <h3>Sources</h3>
-      <ul>{items.map((s, i) => <li key={i}>{s}</li>)}</ul>
-    </aside>
+    <p className="ms-src">
+      Sources:{" "}
+      {items.map((it, i) => (
+        <span key={i}>{it}{i < items.length - 1 ? " " : ""}</span>
+      ))}
+    </p>
   );
 }
 
-function PieceHead({ p }: { p: Piece }) {
+function Head({ p, n }: { p: Piece; n: number }) {
   return (
-    <header className="mi-piece__head">
-      <p className="mi-kicker">{p.kicker}</p>
-      <h2 id={`${p.id}-title`}>{p.title}</h2>
-      <p className="mi-stand">{p.stand}</p>
-      <p className="mi-by">
-        By {p.by}
-        {p.by !== "Elijah Purcell" && <span>AI writing desk, edited by Elijah Purcell</span>}
+    <>
+      <p className="ms-k">{String(n).padStart(2, "0")} {p.kicker}</p>
+      <h2 id={`${p.id}-title`} className="ms-h">{p.title}</h2>
+      <p className="ms-stand">{p.stand}</p>
+      <p className="ms-by">
+        By {p.by}.{p.by !== "Elijah Purcell" && " AI writing desk, edited by Elijah Purcell."}
       </p>
-    </header>
+    </>
   );
 }
 
@@ -118,36 +119,36 @@ export default function IssuePage() {
   const [letter, redPencil, rufus, press, agents, pvCard] = PIECES;
 
   return (
-    <main className="mi">
+    <main className="mi ms-issue">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(issueGraph(PIECES)) }} />
-      <style dangerouslySetInnerHTML={{ __html: FONT_CSS + COVER_CSS + ISSUE_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: FONT_CSS + COVER_CSS + ISSUE_CSS + SPREAD_CSS }} />
 
-      <section className="ui-wrap mi-open" aria-label="Cover and contents">
-        <div className="mi-open__cover">
-          <Cover c={cover} priority />
-        </div>
-        <div>
-          <h1 className="mi-nameplate">Purcell Ventures Monthly</h1>
-          <p className="mi-issue">Issue {ISSUE.number}, {ISSUE.dateLine}. Edited by Elijah Purcell, published by Purcell Ventures LLC.</p>
-          <ol className="mi-contents">
+      {/* COVER AND CONTENTS. Layout follows Elijah's Design canvas, 1 Dec 2026. */}
+      <section className="ms ms--ink ms--cover" aria-label="Cover and contents">
+        <div className="ms-cover__img"><Cover c={cover} priority /></div>
+        <div className="ms-cover__text">
+          <Image src="/monthly/mark-foil.png" alt="Purcell Ventures mark" width={56} height={56} className="ms-mark" />
+          <h1 className="ms-nameplate">Purcell Ventures Monthly</h1>
+          <p className="ms-issue-line">Issue {ISSUE.number}, {ISSUE.dateLine}. Edited by Elijah Purcell, published by Purcell Ventures LLC.</p>
+          <ol className="ms-contents">
             {PIECES.map((p, i) => (
               <li key={p.id}>
                 <a href={`#${p.id}`}>
-                  <span className="mi-contents__n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="ms-contents__n">{String(i + 1).padStart(2, "0")}</span>
                   <span>
-                    <span className="mi-contents__kicker">{p.kicker}</span>
-                    <span className="mi-contents__title">{p.title}</span>
-                    <span className="mi-contents__by">By {p.by}</span>
+                    <span className="ms-contents__k">{p.kicker}</span>
+                    <span className="ms-contents__t">{p.title}</span>
+                    <span className="ms-contents__by">By {p.by}</span>
                   </span>
                 </a>
               </li>
             ))}
             <li>
               <a href="#credits">
-                <span className="mi-contents__n">{String(PIECES.length + 1).padStart(2, "0")}</span>
+                <span className="ms-contents__n">{String(PIECES.length + 1).padStart(2, "0")}</span>
                 <span>
-                  <span className="mi-contents__kicker">Credits</span>
-                  <span className="mi-contents__title">Writers, editor and cover</span>
+                  <span className="ms-contents__k">Credits</span>
+                  <span className="ms-contents__t">Writers, editor and cover</span>
                 </span>
               </a>
             </li>
@@ -155,14 +156,15 @@ export default function IssuePage() {
         </div>
       </section>
 
-      {/* 01 LETTER. Signed by Elijah, so it stays a draft until he rewrites it himself. */}
-      <article id="letter" className="ui-wrap mi-piece" aria-labelledby="letter-title">
-        <PieceHead p={letter} />
-        <div className="mi-body">
-          <div className="mi-text">
-            {!MONTHLY_LIVE && (
-              <p className="mi-draft">Draft. Not released yet.</p>
-            )}
+      {/* 01 LETTER, in Elijah's own words. */}
+      <article id="letter" className="ms ms--ink ms--photo" aria-labelledby="letter-title">
+        <div className="ms-photo">
+          <Image src="/monthly/letter-photo.jpg" alt="Elijah Purcell, black and white portrait, hand in his hair" width={765} height={1024} sizes="(max-width: 900px) 100vw, 38vw" />
+        </div>
+        <div className="ms-in">
+          <Head p={letter} n={1} />
+          <div className="ms-body ms-cols2">
+            {!MONTHLY_LIVE && <p className="ms-draft">Draft. Not released yet.</p>}
             <p>
               I started Purcell Ventures because I saw a need in my community. I see people who are more affluent, or better
               equipped with technology, getting ahead of mom-and-pop business owners by brute force, shoving hard workers out of
@@ -190,22 +192,31 @@ export default function IssuePage() {
               Store release. The Press itself. The first job worth handing an AI agent. And PV Card, which fixes the button
               people kept pressing on my business card.
             </p>
-            <p className="mi-sign">Elijah Purcell<span>Founder/CEO, Purcell Ventures LLC</span></p>
+            <p className="ms-sign">Elijah Purcell<span>Founder/CEO, Purcell Ventures LLC</span></p>
+            <Sources items={[
+              "Georgia Secretary of State filing: formed 8 April 2025 as Zultar LLC, renamed 27 January 2026.",
+              <>COSMIC: <Link href="/portfolio">Elijah Purcell&apos;s portfolio</Link>.</>,
+              <>Education: <a href="https://elijahpurcell.com/academics/" rel="me">elijahpurcell.com</a>.</>,
+              <>Services: <Link href="/what-is-purcell-ventures">What is Purcell Ventures</Link>.</>,
+            ]} />
           </div>
-          <Sources items={[
-            "Georgia Secretary of State filing: formed 8 April 2025 as Zultar LLC, renamed 27 January 2026.",
-            <>COSMIC: <Link href="/portfolio">Elijah Purcell&apos;s portfolio</Link>.</>,
-            <>Education: <a href="https://elijahpurcell.com/academics/" rel="me">elijahpurcell.com</a>.</>,
-            <>Services: <Link href="/what-is-purcell-ventures">What is Purcell Ventures</Link>.</>,
-          ]} />
         </div>
       </article>
 
       {/* 02 RED PENCIL. Facts: ~/red-pencil spec 2026-11-14 and docs/eval-findings.md. No prices. */}
-      <article id="red-pencil" className="ui-wrap mi-piece" aria-labelledby="red-pencil-title">
-        <PieceHead p={redPencil} />
-        <div className="mi-body">
-          <div className="mi-text">
+      <article id="red-pencil" className="ms ms--cream ms--red" aria-labelledby="red-pencil-title">
+        <div className="ms-in ms-2">
+          <div className="ms-lead">
+            <Head p={redPencil} n={2} />
+            <figure className="ms-card ms-markup" aria-label="Example of a Red Pencil edit">
+              <p>
+                Our team is <del>passionate about delivering seamless</del> <ins>building</ins> software{" "}
+                <del>that empowers</del> <ins>for</ins> small businesses<del>, and it&apos;s not just code, it&apos;s a promise</del>.
+              </p>
+              <figcaption>Stock phrasing and a slogan cut. One reason shows beside every change.</figcaption>
+            </figure>
+          </div>
+          <div className="ms-body ms-cols2">
             <p>
               Red Pencil started on 13 November 2026 as a working page built on Elijah Purcell&apos;s own writing rules. By the
               next day it had a code repository, a design spec and a name. Purcell Ventures plans to launch it as a website first,
@@ -241,55 +252,64 @@ export default function IssuePage() {
               past AI detectors.
             </p>
             <p>Red Pencil is not public yet.</p>
+            <Sources items={[
+              "Red Pencil design spec, Purcell Ventures, 14 November 2026.",
+              "Red Pencil test report, Purcell Ventures, 14 and 19 November 2026. Development backend, 120 writing samples and 33 screenshot cases.",
+            ]} />
           </div>
-          <Sources items={[
-            "Red Pencil design spec, Purcell Ventures, 14 November 2026.",
-            "Red Pencil test report, Purcell Ventures, 14 and 19 November 2026. Development backend, 120 writing samples and 33 screenshot cases.",
-          ]} />
         </div>
       </article>
 
       {/* 03 RUFUS. Facts: /portfolio (published by Elijah) and the App Store listing. */}
-      <article id="rufus" className="ui-wrap mi-piece" aria-labelledby="rufus-title">
-        <PieceHead p={rufus} />
-        <div className="mi-body">
-          <div className="mi-text">
-            <p>
-              Purcell Ventures designed and built Rufus as an iPhone app, the company&apos;s first App Store release. Four
-              decisions shape how it works.
-            </p>
-            <p>Everyone signs in with a school email address, so riders only see other students.</p>
-            <p>Before a rider says yes, the app shows the driver, the car and the last four digits of its plate.</p>
-            <p>One tap shares a ride with a friend or parent, who can follow it without the app or an account.</p>
-            <p>Rufus takes no money. A driver suggests a gas share, and the two students settle it between themselves.</p>
-            <div className="mi-phones" aria-label="Three screens from the Rufus iPhone app">
-              <Image src="/portfolio/rufus-01-home.jpg" alt="Rufus home screen showing a ride request with two offers" width={506} height={1100} sizes="(max-width: 860px) 30vw, 200px" />
-              <Image src="/portfolio/rufus-02-map.jpg" alt="Rufus map screen" width={506} height={1100} sizes="(max-width: 860px) 30vw, 200px" />
-              <Image src="/portfolio/rufus-03-search.jpg" alt="Rufus address search screen" width={506} height={1100} sizes="(max-width: 860px) 30vw, 200px" />
+      <article id="rufus" className="ms ms--green" aria-labelledby="rufus-title">
+        <div className="ms-in ms-2">
+          <div className="ms-lead">
+            <Head p={rufus} n={3} />
+            <div className="ms-body">
+              <p>
+                Purcell Ventures designed and built Rufus as an iPhone app, the company&apos;s first App Store release. Four
+                decisions shape how it works.
+              </p>
+              <p>Everyone signs in with a school email address, so riders only see other students.</p>
+              <p>Before a rider says yes, the app shows the driver, the car and the last four digits of its plate.</p>
+              <p>One tap shares a ride with a friend or parent, who can follow it without the app or an account.</p>
+              <p>Rufus takes no money. A driver suggests a gas share, and the two students settle it between themselves.</p>
+              <p>
+                Rufus is on the <a href="https://apps.apple.com/us/app/rufus-rideshare/id6813645816" target="_blank" rel="noopener noreferrer">App Store</a>.
+              </p>
+              <p className="ms-fine">Rufus is an independent app and is not affiliated with or endorsed by Georgia College &amp; State University.</p>
+              <Sources items={[
+                <><Link href="/portfolio">Elijah Purcell&apos;s portfolio</Link>, Rufus Rideshare section.</>,
+                <><a href="https://apps.apple.com/us/app/rufus-rideshare/id6813645816" target="_blank" rel="noopener noreferrer">Rufus Rideshare on the App Store</a>.</>,
+                "Screens: Purcell Ventures.",
+              ]} />
             </div>
-            <blockquote className="mi-quote">
+          </div>
+          <div className="ms-side">
+            <div className="ms-phones" aria-label="Three screens from the Rufus iPhone app">
+              <Image src="/portfolio/rufus-01-home.jpg" alt="Rufus home screen showing a ride request with two offers" width={506} height={1100} sizes="(max-width: 900px) 30vw, 214px" />
+              <Image src="/portfolio/rufus-02-map.jpg" alt="Rufus map screen" width={506} height={1100} sizes="(max-width: 900px) 30vw, 214px" />
+              <Image src="/portfolio/rufus-03-search.jpg" alt="Rufus address search screen" width={506} height={1100} sizes="(max-width: 900px) 30vw, 214px" />
+            </div>
+            <blockquote className="ms-quote">
               <p>&ldquo;I built it so the people I care about get home safe.&rdquo;</p>
               <cite>Elijah Purcell, on <Link href="/portfolio">his portfolio</Link></cite>
             </blockquote>
-            <p>
-              Rufus is on the <a href="https://apps.apple.com/us/app/rufus-rideshare/id6813645816" target="_blank" rel="noopener noreferrer">App Store</a>.
-            </p>
-            <p className="mi-fine">Rufus is an independent app and is not affiliated with or endorsed by Georgia College &amp; State University.</p>
           </div>
-          <Sources items={[
-            <><Link href="/portfolio">Elijah Purcell&apos;s portfolio</Link>, Rufus Rideshare section.</>,
-            <><a href="https://apps.apple.com/us/app/rufus-rideshare/id6813645816" target="_blank" rel="noopener noreferrer">Rufus Rideshare on the App Store</a>.</>,
-            "Screens: Purcell Ventures.",
-          ]} />
         </div>
       </article>
 
       {/* 04 THE PRESS. Facts: ~/pv-press/titles.json, desk.py, each title's how-this-is-written page,
           ~/cosmic/registry/agents (57 agent definitions, counted 20 Nov 2026). */}
-      <article id="press" className="ui-wrap mi-piece" aria-labelledby="press-title">
-        <PieceHead p={press} />
-        <div className="mi-body">
-          <div className="mi-text">
+      <article id="press" className="ms ms--ink" aria-labelledby="press-title">
+        <div className="ms-in">
+          <div className="ms-2 ms-2--end">
+            <div className="ms-lead"><Head p={press} n={4} /></div>
+            <ul className="ms-titles" aria-label="The fourteen Press titles">
+              {["The Tuscaloosa Storefront", "Today on the Quad", "Field Notes on Intelligence", "Load Time", "Closing Date", "Certified Free", "Rounds", "Specimen", "Weights & Measures", "First Invoice", "Clock In", "Off Campus", "Open Sign", "Second Reading"].map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          </div>
+          <div className="ms-body ms-cols3">
             <p>
               The first three titles each took one beat. The Tuscaloosa Storefront profiles independent businesses within walking
               distance of the University of Alabama campus. Today on the Quad lists the week on campus and says on every page that
@@ -327,21 +347,30 @@ export default function IssuePage() {
               fourteen titles, never in a headline. Each title explains who writes it on its own page, and corrections run at the
               top of the next issue.
             </p>
+            <Sources items={[
+              "Purcell Ventures Press title registry and desk schedule, 20 November 2026.",
+              "COSMIC agent registry: 57 agent definitions, 20 November 2026.",
+              <><a href="https://field-notes-intelligence.vercel.app/how-this-is-written.html" target="_blank" rel="noopener noreferrer">How this paper is written</a>, Field Notes on Intelligence.</>,
+              <><a href="https://tuscaloosa-storefront.vercel.app" target="_blank" rel="noopener noreferrer">The Tuscaloosa Storefront</a>, <a href="https://today-on-the-quad.vercel.app" target="_blank" rel="noopener noreferrer">Today on the Quad</a> and <a href="https://pvp-load-time.vercel.app" target="_blank" rel="noopener noreferrer">Load Time</a>.</>,
+            ]} />
           </div>
-          <Sources items={[
-            "Purcell Ventures Press title registry and desk schedule, 20 November 2026.",
-            "COSMIC agent registry: 57 agent definitions, 20 November 2026.",
-            <><a href="https://field-notes-intelligence.vercel.app/how-this-is-written.html" target="_blank" rel="noopener noreferrer">How this paper is written</a>, Field Notes on Intelligence.</>,
-            <><a href="https://tuscaloosa-storefront.vercel.app" target="_blank" rel="noopener noreferrer">The Tuscaloosa Storefront</a>, <a href="https://today-on-the-quad.vercel.app" target="_blank" rel="noopener noreferrer">Today on the Quad</a> and <a href="https://pvp-load-time.vercel.app" target="_blank" rel="noopener noreferrer">Load Time</a>.</>,
-          ]} />
         </div>
       </article>
 
       {/* 05 AGENTS. Condensed from the PV blog post of 15 Nov 2026, linked below. */}
-      <article id="agents" className="ui-wrap mi-piece" aria-labelledby="agents-title">
-        <PieceHead p={agents} />
-        <div className="mi-body">
-          <div className="mi-text">
+      <article id="agents" className="ms ms--sand" aria-labelledby="agents-title">
+        <div className="ms-in ms-2">
+          <div className="ms-lead">
+            <Head p={agents} n={5} />
+            <figure className="ms-card ms-draftcard" aria-label="Illustration of an agent's draft waiting for approval">
+              <p className="ms-card__k">Contact form, filed under scheduling</p>
+              <p>&ldquo;Do you have anything open Saturday morning for a color appointment?&rdquo;</p>
+              <p className="ms-card__k">Draft reply, waiting for the owner</p>
+              <p className="ms-card__reply">Hi Dana, Saturday at 9:30 is open for a color appointment. Want me to hold it for you?</p>
+              <div className="ms-card__btns" aria-hidden="true"><span>Approve and send</span><span>Edit</span></div>
+            </figure>
+          </div>
+          <div className="ms-body ms-cols2">
             <p>
               A chat tool such as ChatGPT or Claude answers your message and waits. An agent keeps going. You give it a goal, and
               it plans the steps and carries them out through the accounts you connected, such as a Gmail inbox or a Google Sheet.
@@ -379,21 +408,34 @@ export default function IssuePage() {
               <Link href="/blog/what-is-an-ai-agent-small-business">full guide on the Purcell Ventures blog</Link> has more examples
               and a short FAQ.
             </p>
+            <Sources items={[
+              <><Link href="/blog/what-is-an-ai-agent-small-business">What is an AI agent? Small business jobs that suit one</Link>, Purcell Ventures blog, 15 November 2026.</>,
+              "Anthropic, AI Fluency framework.",
+              <><Link href="/consulting">Purcell Ventures consulting</Link>.</>,
+              "The salon draft is an illustration.",
+            ]} />
           </div>
-          <Sources items={[
-            <><Link href="/blog/what-is-an-ai-agent-small-business">What is an AI agent? Small business jobs that suit one</Link>, Purcell Ventures blog, 15 November 2026.</>,
-            "Anthropic, AI Fluency framework.",
-            <><Link href="/consulting">Purcell Ventures consulting</Link>.</>,
-          ]} />
         </div>
       </article>
 
       {/* 06 PV CARD. Facts: ~/pv-card (README, UI test), purcellventures.co/c/elijah, App Store
           Connect app 6838834740 submitted 24 Nov 2026. RE-CHECK the review status before release. */}
-      <article id="pv-card" className="ui-wrap mi-piece" aria-labelledby="pv-card-title">
-        <PieceHead p={pvCard} />
-        <div className="mi-body">
-          <div className="mi-text">
+      <article id="pv-card" className="ms ms--ink" aria-labelledby="pv-card-title">
+        <div className="ms-in ms-2">
+          <div className="ms-lead">
+            <Head p={pvCard} n={6} />
+            <div className="ms-phonecard">
+              <div className="ms-iphone" role="img" aria-label="Drawing of the iPhone contact preview: Cancel and a checkmark at the top, Create New Contact at the bottom">
+                <div className="ms-iphone__top"><span>Cancel</span><span className="ms-iphone__check">&#10003;</span></div>
+                <div className="ms-iphone__avatar" />
+                <div className="ms-iphone__name">Elijah Purcell</div>
+                <div className="ms-iphone__role">Founder/CEO, Purcell Ventures</div>
+                <div className="ms-iphone__save">Create New Contact</div>
+              </div>
+              <p>On the preview screen iOS shows for a web card, the checkmark closes the preview. The button that saves sits at the bottom.</p>
+            </div>
+          </div>
+          <div className="ms-body ms-cols2">
             <p>
               Elijah Purcell hands out a business card with an NFC chip inside. Hold an iPhone near it and the phone opens
               purcellventures.co/card, which gives Safari his contact file. Safari shows the contact on a preview screen with a
@@ -426,51 +468,29 @@ export default function IssuePage() {
               followed by a short name. A new card needs a new entry and a new tag, and no app update. Purcell Ventures
               submitted PV Card to Apple&apos;s App Review on 24 November 2026.
             </p>
+            <Sources items={[
+              "PV Card source code and test results, Purcell Ventures, 24 November 2026.",
+              "Apple developer documentation for the Contacts framework: CNContactViewController, new-contact mode.",
+              <><a href="https://purcellventures.co/c/elijah" target="_blank" rel="noopener noreferrer">The web card</a> at purcellventures.co/c/elijah.</>,
+            ]} />
           </div>
-          <Sources items={[
-            "PV Card source code and test results, Purcell Ventures, 24 November 2026.",
-            "Apple developer documentation for the Contacts framework: CNContactViewController, new-contact mode.",
-            <><a href="https://purcellventures.co/c/elijah" target="_blank" rel="noopener noreferrer">The web card</a> at purcellventures.co/c/elijah.</>,
-          ]} />
         </div>
       </article>
 
-      <section id="credits" className="ui-wrap mi-credits" aria-labelledby="credits-title">
-        <h2 id="credits-title">Credits</h2>
-        <div className="mi-credits__grid">
-          <div>
-            <h3>Publisher</h3>
-            <p>Purcell Ventures Monthly, Issue {ISSUE.number}, {ISSUE.dateLine}. Published by Purcell Ventures LLC. Editor: Elijah Purcell, Founder/CEO.</p>
+      <section id="credits" className="ms ms--ink" aria-labelledby="credits-title">
+        <div className="ms-in ms-2">
+          <div className="ms-lead">
+            <p className="ms-k">{String(PIECES.length + 1).padStart(2, "0")} Credits</p>
+            <h2 id="credits-title" className="ms-h">Writers, editor and cover</h2>
+            <Image src="/monthly/credits-photo.jpg" alt="Elijah Purcell, editor, black and white portrait" width={765} height={1024} sizes="(max-width: 900px) 80vw, 360px" className="ms-credits__img" />
           </div>
-          <div>
-            <h3>Writers</h3>
-            <p>
-              Wren Waverly, Silas Sutton, Sable Sinclair and Paige Pryor are the bylines of the Purcell Ventures Press AI writing
-              desk. They are AI writers: software agents that research and draft. Elijah Purcell edits and approves every piece
-              before it publishes, and he writes and signs the founder&apos;s letter.
-            </p>
-          </div>
-          <div>
-            <h3>Cover</h3>
-            <p>Cover portrait: AI-generated from photographs of Elijah Purcell.</p>
-          </div>
-          <div>
-            <h3>Images and type</h3>
-            <p>Rufus screens: Purcell Ventures. Type: Panchang and Zodiak from Fontshare, with Satoshi.</p>
-          </div>
-          <div>
-            <h3>Corrections</h3>
-            <p>
-              Send corrections to <a href="mailto:elijah@purcellventures.co">elijah@purcellventures.co</a>. They run at the top of
-              the next issue.
-            </p>
-          </div>
-          <div>
-            <h3>More</h3>
-            <p>
-              <Link href="/monthly">Every issue of Purcell Ventures Monthly</Link>. More about the editor at{" "}
-              <a href="https://elijahpurcell.com/" rel="me">elijahpurcell.com</a>.
-            </p>
+          <div className="ms-credits">
+            <div><h3>Publisher</h3><p>Purcell Ventures Monthly, Issue {ISSUE.number}, {ISSUE.dateLine}. Published by Purcell Ventures LLC. Editor: Elijah Purcell, Founder/CEO.</p></div>
+            <div><h3>Writers</h3><p>Wren Waverly, Silas Sutton, Sable Sinclair and Paige Pryor are the bylines of the Purcell Ventures Press AI writing desk. They are AI writers: software agents that research and draft. Elijah Purcell edits and approves every piece before it publishes, and he writes and signs the founder&apos;s letter.</p></div>
+            <div><h3>Cover</h3><p>Cover portrait: AI-generated from photographs of Elijah Purcell.</p></div>
+            <div><h3>Images and type</h3><p>Rufus screens: Purcell Ventures. Type: Panchang and Zodiak from Fontshare, with Satoshi.</p></div>
+            <div><h3>Corrections</h3><p>Send corrections to <a href="mailto:elijah@purcellventures.co">elijah@purcellventures.co</a>. They run at the top of the next issue.</p></div>
+            <div><h3>More</h3><p><Link href="/monthly">Every issue of Purcell Ventures Monthly</Link>. More about the editor at <a href="https://elijahpurcell.com/" rel="me">elijahpurcell.com</a>.</p></div>
           </div>
         </div>
       </section>

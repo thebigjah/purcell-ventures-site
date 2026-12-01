@@ -180,3 +180,109 @@ export const GALLERY_CSS = `
 /* The Next.js dev badge sits above everything in development and would land in the PNGs. */
 nextjs-portal { display: none; }
 `;
+
+// Spread layout for the issue page, built from Elijah's Design canvas of 1 Dec 2026
+// (claude.ai/artifact/R1DXfmK5DVFAoZQwNJ3Ttf). Each piece is a full-width spread with its own ground.
+export const SPREAD_CSS = `
+.ms-issue { padding-top: 72px; }
+.ms { --ms-bg: #0c0a08; --ms-fg: #efe8d8; --ms-body: #d9d1bf; --ms-muted: #a69d8b; --ms-accent: #c9973a; --ms-link: #e3bd6a;
+  background: var(--ms-bg); color: var(--ms-fg); padding-block: clamp(56px, 7vw, 96px); scroll-margin-top: 64px; }
+.ms--cream { --ms-bg: #f3ecdc; --ms-fg: #14110d; --ms-body: #2a241d; --ms-muted: #6b6255; --ms-accent: #b3261e; --ms-link: #8a1d16; }
+.ms--sand { --ms-bg: #ece4d2; --ms-fg: #14110d; --ms-body: #2a241d; --ms-muted: #6b6255; --ms-accent: #6b4e1a; --ms-link: #6b4e1a; }
+.ms--green { --ms-bg: #14231d; --ms-body: #d8d3c4; --ms-muted: #a8b5aa; }
+.ms a { color: var(--ms-link); text-underline-offset: 3px; }
+.ms a:focus-visible { outline: 2px solid var(--ms-accent); outline-offset: 3px; }
+.ms-in { max-width: 1440px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.ms-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px); }
+.ms-2--end { align-items: end; margin-bottom: clamp(28px, 3vw, 40px); }
+.ms-lead { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.ms-k { margin: 0; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ms-accent); }
+.ms-h { margin: 0; font: 700 clamp(44px, 5.2vw, 84px)/0.98 "Zodiak", var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.ms-stand { margin: 0; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; max-width: 46ch; }
+.ms-by { margin: 0; font-size: 14px; color: var(--ms-muted); }
+.ms-body { font-size: 15.5px; line-height: 1.6; color: var(--ms-body); min-width: 0; }
+.ms-body p { margin: 0 0 12px; }
+.ms-body h3 { margin: 16px 0 6px; font: 700 22px/1.2 "Zodiak", var(--font-display); color: var(--ms-fg); break-after: avoid; }
+.ms-cols2 { column-count: 2; column-gap: 40px; }
+.ms-cols3 { column-count: 3; column-gap: 40px; }
+.ms-src { font-size: 12.5px !important; line-height: 1.5; color: var(--ms-muted); margin-top: 14px !important; }
+.ms-fine { font-size: 12.5px; color: var(--ms-muted); }
+.ms-draft { color: var(--ms-link); font-weight: 700; }
+.ms-sign { margin-top: 18px !important; font: 700 24px/1.3 "Zodiak", var(--font-display); color: var(--ms-fg); }
+.ms-sign span { display: block; font: 400 14px/1.4 var(--font-body); color: var(--ms-muted); }
+
+.ms--cover { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+.ms-cover__img { background: #0c0a08; display: flex; align-items: flex-start; justify-content: center; }
+.ms-cover__img .mc { max-width: 760px; }
+.ms-cover__text { padding: clamp(40px, 5vw, 72px) clamp(24px, 5vw, 80px); display: flex; flex-direction: column; gap: 22px; }
+.ms-mark { width: 56px; height: 56px; }
+.ms-nameplate { margin: 0; font: 800 clamp(38px, 4vw, 64px)/0.94 "Panchang", var(--font-display); text-transform: uppercase; letter-spacing: -0.01em; }
+.ms-issue-line { margin: 0 0 18px; font-size: 17px; line-height: 1.5; color: var(--ms-muted); }
+.ms-contents { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; }
+.ms-contents a { color: var(--ms-fg); text-decoration: none; display: flex; gap: 16px; }
+.ms-contents a:hover .ms-contents__t { color: var(--ms-link); }
+.ms-contents__n { font: 800 15px/1.6 "Panchang", var(--font-display); color: var(--ms-accent); }
+.ms-contents__k { display: block; font-size: 14px; color: var(--ms-accent); }
+.ms-contents__t { display: block; font: 700 24px/1.15 "Zodiak", var(--font-display); }
+.ms-contents__by { display: block; font-size: 14px; color: var(--ms-muted); margin-top: 4px; }
+
+.ms--photo { display: grid; grid-template-columns: 3fr 5fr; padding: 0; }
+.ms--photo .ms-in { max-width: none; margin: 0; padding: clamp(48px, 5vw, 72px) clamp(24px, 5vw, 80px) clamp(48px, 5vw, 64px); display: flex; flex-direction: column; gap: 18px; }
+.ms-photo { background: #0c0a08; display: flex; align-items: center; justify-content: center; }
+.ms-photo img { width: 100%; height: auto; display: block; }
+
+.ms-card { margin: 18px 0 0; border-radius: 10px; padding: 28px 32px; background: #fffaf0; color: #2a241d; box-shadow: 0 18px 40px rgba(20, 17, 13, 0.12); }
+.ms-markup p { margin: 0; font: 21px/1.7 Georgia, serif; }
+.ms-markup del { color: #b3261e; }
+.ms-markup ins { text-decoration: none; background: #f6dcc9; color: #14110d; }
+.ms-markup figcaption { margin-top: 16px; font-size: 14px; line-height: 1.5; color: #b3261e; }
+.ms-draftcard { display: flex; flex-direction: column; gap: 12px; }
+.ms-draftcard p { margin: 0; font-size: 17px; line-height: 1.5; color: #3b342b; }
+.ms-card__k { font-size: 13px !important; letter-spacing: 0.14em; text-transform: uppercase; color: #6b4e1a !important; }
+.ms-card__reply { color: #14110d !important; }
+.ms-card__btns { display: flex; gap: 10px; margin-top: 4px; font-size: 14px; }
+.ms-card__btns span:first-child { background: #14110d; color: #f3ecdc; border-radius: 6px; padding: 9px 16px; font-weight: 700; }
+.ms-card__btns span:last-child { box-shadow: inset 0 0 0 1.5px #b9ad95; border-radius: 6px; padding: 9px 16px; }
+
+.ms-side { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
+.ms-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 214px)); gap: 22px; align-items: start; }
+.ms-phones img { width: 100%; height: auto; display: block; border-radius: 26px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); }
+.ms-phones img:nth-child(2) { margin-top: 44px; }
+.ms-phones img:nth-child(3) { margin-top: 88px; }
+.ms-quote { margin: 0; font: 700 clamp(26px, 2.4vw, 34px)/1.2 "Zodiak", var(--font-display); color: var(--ms-accent); }
+.ms-quote p { margin: 0; }
+.ms-quote cite { display: block; margin-top: 10px; font: 400 15px/1.4 var(--font-body); font-style: normal; color: var(--ms-muted); }
+
+.ms-titles { list-style: none; margin: 0; padding: 26px 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 26px; background: #17130e; border-radius: 8px;
+  font: 700 22px/1.2 "Zodiak", var(--font-display); }
+
+.ms-phonecard { display: flex; gap: 34px; margin-top: 14px; align-items: flex-start; }
+.ms-phonecard p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ms-muted); max-width: 240px; }
+.ms-iphone { flex: none; width: 250px; height: 470px; border-radius: 40px; background: #f2f2f6; box-shadow: inset 0 0 0 9px #1d1b19; box-sizing: border-box; padding: 26px 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; color: #111; }
+.ms-iphone__top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #0a5fd6; }
+.ms-iphone__check { width: 26px; height: 26px; border-radius: 50%; background: #0a5fd6; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.ms-iphone__avatar { width: 86px; height: 86px; border-radius: 50%; background: #c9973a; margin-top: 10px; }
+.ms-iphone__name { font-size: 19px; font-weight: 700; }
+.ms-iphone__role { font-size: 12px; color: #555; }
+.ms-iphone__save { align-self: stretch; margin-top: auto; background: #fff; border-radius: 12px; padding: 12px; font-size: 13px; color: #0a5fd6; text-align: center; }
+
+.ms-credits__img { width: 360px; max-width: 100%; height: auto; border-radius: 4px; margin-top: 14px; }
+.ms-credits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 44px; font-size: 15.5px; line-height: 1.6; color: #cfc6b2; align-content: start; padding-top: 40px; }
+.ms-credits h3 { margin: 0 0 6px; font: 700 16px/1.3 var(--font-body); color: var(--ms-fg); }
+.ms-credits p { margin: 0; }
+
+@media (max-width: 1100px) { .ms-cols3 { column-count: 2; } }
+@media (max-width: 900px) {
+  .ms-issue { padding-top: 64px; }
+  .ms-2, .ms--cover, .ms--photo, .ms-contents, .ms-credits { grid-template-columns: minmax(0, 1fr); }
+  .ms-cols2, .ms-cols3 { column-count: 1; }
+  .ms-cover__text, .ms--photo .ms-in { padding-left: var(--gutter); padding-right: var(--gutter-r); }
+  .ms-phonecard { flex-direction: column; }
+  .ms-titles { font-size: 19px; }
+  .ms-phones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ms-phones img { border-radius: 16px; }
+  .ms-phones img:nth-child(2) { margin-top: 24px; }
+  .ms-phones img:nth-child(3) { margin-top: 48px; }
+}
+`;
