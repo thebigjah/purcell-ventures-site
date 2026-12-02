@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "purcell-ventures-monthly-issue-1",
+    title: "Purcell Ventures Monthly, Issue 1: what is inside",
+    excerpt: "On 1 December I published the first issue of Purcell Ventures Monthly. It covers Red Pencil, Rufus Rideshare, the Press, AI agents for small businesses and PV Card.",
+    date: "December 2, 2026",
+    readingTime: "3 min read",
+    category: "News",
+  },
+  {
     slug: "turn-voice-memo-into-customer-update-with-ai",
     title: "Turn a voice memo into a customer update with AI",
     excerpt: "You can talk through a customer update on your phone and let AI turn it into a clean text message or Facebook post. Here is the process step by step, from the Notes app to the final fact check.",
