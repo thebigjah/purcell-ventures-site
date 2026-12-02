@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "website-contact-form-not-working-how-to-test",
+    title: "Website contact form not working? How to test it",
+    excerpt: "A thank-you screen on your contact form does not prove the message reached you. Here is how to run a real test and fix the settings that send leads to old inboxes and spam.",
+    date: "December 2, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "purcell-ventures-monthly-issue-1",
     title: "Purcell Ventures Monthly, Issue 1: what is inside",
     excerpt: "On 1 December I published the first issue of Purcell Ventures Monthly. It covers Red Pencil, Rufus Rideshare, the Press, AI agents for small businesses and PV Card.",
