@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "local-service-searches-match-your-site-words",
+    title: "Local service searches: match your site to what people type",
+    excerpt: "People search for local help with plain words like \"plumber Tuscaloosa\" or \"tattoo shop near me.\" Here is how to find the words your customers use and put them where Google reads them.",
+    date: "December 3, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "website-contact-form-not-working-how-to-test",
     title: "Website contact form not working? How to test it",
     excerpt: "A thank-you screen on your contact form does not prove the message reached you. Here is how to run a real test and fix the settings that send leads to old inboxes and spam.",
