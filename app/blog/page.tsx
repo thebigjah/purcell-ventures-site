@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "using-ai-to-write-job-postings-and-screen-applicants",
+    title: "Using AI to write job postings and screen applicants",
+    excerpt: "AI can turn your notes about an open role into a clear job posting. Here is how to check that draft for wording that pushes good applicants away and how to screen every application the same way.",
+    date: "December 4, 2026",
+    readingTime: "4 min read",
+    category: "Guide",
+  },
+  {
     slug: "local-service-searches-match-your-site-words",
     title: "Local service searches: match your site to what people type",
     excerpt: "People search for local help with plain words like \"plumber Tuscaloosa\" or \"tattoo shop near me.\" Here is how to find the words your customers use and put them where Google reads them.",
