@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "squarespace-wix-or-custom-site-small-business",
+    title: "Squarespace or Wix vs a custom site for a small business",
+    excerpt: "Squarespace and Wix work well for many local businesses, and a custom site makes sense for others. Here is how I help owners decide, with checks you can run on your current site this week.",
+    date: "December 5, 2026",
+    readingTime: "4 min read",
+    category: "Guide",
+  },
+  {
     slug: "using-ai-to-write-job-postings-and-screen-applicants",
     title: "Using AI to write job postings and screen applicants",
     excerpt: "AI can turn your notes about an open role into a clear job posting. Here is how to check that draft for wording that pushes good applicants away and how to screen every application the same way.",

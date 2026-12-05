@@ -95,6 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Every post, not the two that happened to be listed. A post absent from the
     // sitemap is a post an engine finds only by walking the index page, if it does.
+    { url: `${BASE}/blog/squarespace-wix-or-custom-site-small-business`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/blog/using-ai-to-write-job-postings-and-screen-applicants`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/blog/local-service-searches-match-your-site-words`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/blog/website-contact-form-not-working-how-to-test`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
