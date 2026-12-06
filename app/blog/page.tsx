@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "ai-translation-customer-messages",
+    title: "AI translation for customer messages: how to check it",
+    excerpt: "AI tools can help you read and answer customers who write in another language. Here are the checks I use so the reply says what you meant.",
+    date: "December 6, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "squarespace-wix-or-custom-site-small-business",
     title: "Squarespace or Wix vs a custom site for a small business",
     excerpt: "Squarespace and Wix work well for many local businesses, and a custom site makes sense for others. Here is how I help owners decide, with checks you can run on your current site this week.",
