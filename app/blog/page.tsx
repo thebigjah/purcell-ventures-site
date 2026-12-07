@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "ai-menu-price-list-updates",
+    title: "AI for menu and price list updates: draft, then proofread",
+    excerpt: "AI can turn your notes into an updated menu, service list or price sheet in one sitting. Here is the prompt I use and the proofreading steps I follow before anything goes live.",
+    date: "December 7, 2026",
+    readingTime: "4 min read",
+    category: "Guide",
+  },
+  {
     slug: "ai-translation-customer-messages",
     title: "AI translation for customer messages: how to check it",
     excerpt: "AI tools can help you read and answer customers who write in another language. Here are the checks I use so the reply says what you meant.",
