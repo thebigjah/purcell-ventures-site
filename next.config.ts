@@ -8,8 +8,6 @@ const nextConfig: NextConfig = {
     return [
       { source: "/writing", destination: "/blog", permanent: true },
       { source: "/services", destination: "https://mantle-field-site.vercel.app", permanent: true },
-      // The Swipr beta link lives at /swipr (app/swipr/page.tsx sends each phone to its store).
-      ...["/Swipr", "/SWIPR"].map((source) => ({ source, destination: "/swipr", permanent: false })),
     ];
   },
   async headers() {
