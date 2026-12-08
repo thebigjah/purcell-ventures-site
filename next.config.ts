@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
     return [
       { source: "/writing", destination: "/blog", permanent: true },
       { source: "/services", destination: "https://mantle-field-site.vercel.app", permanent: true },
+      // Swipr's iPhone beta. TestFlight join codes are case-sensitive, and a copy of the link
+      // shared on Instagram came out mangled and gave testers "Beta Not Found". This short
+      // link has no case to get wrong. Temporary (307) so it can point at a new group later.
+      ...["/swipr", "/Swipr", "/SWIPR"].map((source) => ({
+        source,
+        destination: "https://testflight.apple.com/join/6gqujVSZ",
+        permanent: false,
+      })),
     ];
   },
   async headers() {
