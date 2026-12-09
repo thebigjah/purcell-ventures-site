@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "using-ai-to-prepare-for-a-sales-call",
+    title: "Using AI to prepare for a sales call with a new customer",
+    excerpt: "AI can turn a new customer's scattered messages into a clear plan and question list before your sales call. Here is the prompt I use, the settings to check, and the facts to verify first.",
+    date: "December 9, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "website-accessibility-checks-you-can-run-yourself",
     title: "Website accessibility checks you can run yourself",
     excerpt: "Four quick checks show whether customers can read and use your website. Here is how to test contrast, image descriptions, font size and keyboard use with free tools.",
