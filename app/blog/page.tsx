@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "online-booking-service-business",
+    title: "Online booking for a service business: when it fits",
+    excerpt: "Online booking saves calls for businesses with fixed services, and it adds setup work and weekly upkeep. Here is what to set, how to test it, and when to keep the phone as your main booking tool.",
+    date: "December 10, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "using-ai-to-prepare-for-a-sales-call",
     title: "Using AI to prepare for a sales call with a new customer",
     excerpt: "AI can turn a new customer's scattered messages into a clear plan and question list before your sales call. Here is the prompt I use, the settings to check, and the facts to verify first.",
