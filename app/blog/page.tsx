@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "simple-ai-workflow-small-business",
+    title: "Simple AI workflow for a small business in three parts",
+    excerpt: "A useful AI workflow for a local business needs three parts: one trigger, one task and one human check. Here is how to build one around the email question you answer most, using Gmail, Claude and Zapier.",
+    date: "December 11, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "online-booking-service-business",
     title: "Online booking for a service business: when it fits",
     excerpt: "Online booking saves calls for businesses with fixed services, and it adds setup work and weekly upkeep. Here is what to set, how to test it, and when to keep the phone as your main booking tool.",
