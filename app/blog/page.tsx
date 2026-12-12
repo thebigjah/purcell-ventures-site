@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "business-address-on-website-text-map-link",
+    title: "Business address on your website: text plus a map link",
+    excerpt: "Your address belongs on your site as plain text with a link that opens a map app. Here is how to set that up and catch the pin, suite and entrance mistakes that send customers to the wrong door.",
+    date: "December 12, 2026",
+    readingTime: "4 min read",
+    category: "Guide",
+  },
+  {
     slug: "simple-ai-workflow-small-business",
     title: "Simple AI workflow for a small business in three parts",
     excerpt: "A useful AI workflow for a local business needs three parts: one trigger, one task and one human check. Here is how to build one around the email question you answer most, using Gmail, Claude and Zapier.",
