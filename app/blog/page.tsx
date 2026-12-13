@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "what-is-a-context-window-ai-chats-drift",
+    title: "What is a context window and why do AI chats drift?",
+    excerpt: "Long AI chats start to forget your instructions and mix up old drafts. Here is what a context window is and how to reset a chat so the AI stays on task.",
+    date: "December 13, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "business-address-on-website-text-map-link",
     title: "Business address on your website: text plus a map link",
     excerpt: "Your address belongs on your site as plain text with a link that opens a map app. Here is how to set that up and catch the pin, suite and entrance mistakes that send customers to the wrong door.",
