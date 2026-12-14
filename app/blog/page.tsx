@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "why-ai-gives-different-answers",
+    title: "Why AI gives different answers to the same question",
+    excerpt: "AI chat tools add a little chance to every answer and read everything else in the chat. Here is how to set up a saved prompt, fresh chats and standing rules so the answers follow your facts and your format.",
+    date: "December 14, 2026",
+    readingTime: "4 min read",
+    category: "Guide",
+  },
+  {
     slug: "what-is-a-context-window-ai-chats-drift",
     title: "What is a context window and why do AI chats drift?",
     excerpt: "Long AI chats start to forget your instructions and mix up old drafts. Here is what a context window is and how to reset a chat so the AI stays on task.",
