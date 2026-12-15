@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "website-redesign-or-fixes-four-questions",
+    title: "Website redesign or fixes: four questions to decide",
+    excerpt: "Before you pay for a new website, answer four questions you can check yourself in one sitting. Your answers show whether you need a full redesign or a short list of fixes.",
+    date: "December 15, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "why-ai-gives-different-answers",
     title: "Why AI gives different answers to the same question",
     excerpt: "AI chat tools add a little chance to every answer and read everything else in the chat. Here is how to set up a saved prompt, fresh chats and standing rules so the answers follow your facts and your format.",
