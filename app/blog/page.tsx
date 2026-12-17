@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "questions-to-ask-a-web-designer-before-you-pay",
+    title: "Questions to ask a web designer before you pay",
+    excerpt: "Before you hand anyone money for a website, ask who will own the domain, the hosting and the logins. These questions help you keep control of your site no matter who builds it.",
+    date: "December 17, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "use-ai-to-write-about-page-own-voice",
     title: "Use AI to write your About page in your own voice",
     excerpt: "AI can tidy up your About page without making it sound like a stranger wrote it. Here is how to start from your own notes, give the AI a sample of your voice, and check every fact before you publish.",
