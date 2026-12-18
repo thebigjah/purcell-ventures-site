@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "using-ai-to-turn-customer-reviews-into-a-to-do-list",
+    title: "Using AI to turn customer reviews into a to-do list",
+    excerpt: "Your Google, Yelp and Facebook reviews already tell you what customers want you to change. Here is how to have an AI tool sort them into a short fix list, and how to check its work before you act on it.",
+    date: "December 18, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "questions-to-ask-a-web-designer-before-you-pay",
     title: "Questions to ask a web designer before you pay",
     excerpt: "Before you hand anyone money for a website, ask who will own the domain, the hosting and the logins. These questions help you keep control of your site no matter who builds it.",
