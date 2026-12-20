@@ -29,7 +29,58 @@ export type Card = {
   website?: string;
   /** Button colour on the web card and in the App Clip. */
   accent?: string;
+  /** Company look for the web card, a key of THEMES. Cards without one use the default. */
+  theme?: keyof typeof THEMES;
 };
+
+// One look per company, so a client's card reads as theirs and not as Purcell Ventures.
+// Everyone at the same company shares the entry.
+export type Theme = {
+  bg: string;
+  fg: string;
+  muted: string;
+  rule: string;
+  /** Web card button colour. Overrides the card's accent, which the App Clip keeps using. */
+  accent?: string;
+  /** Logo shown above the photo, path under public/. */
+  logo?: string;
+  logoAlt?: string;
+  /** Stylesheet for the fonts below, e.g. Google Fonts. */
+  fontsHref?: string;
+  displayFont?: string;
+  bodyFont?: string;
+  /** Corner radius for the photo and button. 0 = square. */
+  radius?: number;
+  /** Square photo instead of a circle. */
+  squarePhoto?: boolean;
+  /** Company links shown under the company name on the web card. */
+  links?: { label: string; detail?: string; href: string; action: string }[];
+  footer?: string;
+};
+
+export const THEMES = {
+  // Colours, fonts and logo from iqinstalls.com.
+  "iq-installs": {
+    bg: "#0F2A4A",
+    fg: "#F4F8FB",
+    muted: "#A9C7DF",
+    rule: "#1E3A5F",
+    accent: "#90B8D8",
+    logo: "/c/iq-installs/logo.png",
+    logoAlt: "IQ Installs, Floors and Gutters",
+    fontsHref: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Nunito:wght@400;600;700&display=swap",
+    displayFont: "'Playfair Display', Georgia, serif",
+    bodyFont: "Nunito, ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    radius: 0,
+    squarePhoto: true,
+    links: [
+      { label: "Book a free estimate", detail: "Pick a time on the website", href: "https://iqinstalls.com/#booking", action: "book" },
+      { label: "Flooring", detail: "LVP, hardwood, engineered, refinishing", href: "https://iqinstalls.com/#services", action: "see" },
+      { label: "Gutters", detail: "Installation and what it costs", href: "https://iqinstalls.com/gutter-installation-cost-atlanta/", action: "see" },
+    ],
+    footer: "Acworth, Kennesaw, Marietta and metro Atlanta. Licensed and insured.",
+  },
+} satisfies Record<string, Theme>;
 
 export const CARDS: Card[] = [
   {
@@ -71,7 +122,6 @@ export const CARDS: Card[] = [
       { label: "IQ Installs Instagram", value: "https://www.instagram.com/iqinstalls/" },
       { label: "IQ Installs Facebook", value: "https://www.facebook.com/profile.php?id=61591252531405" },
       { label: "IQ Installs LinkedIn", value: "https://www.linkedin.com/company/iq-installs/" },
-      { label: "Nextdoor", value: "https://nextdoor.com/page/iq-installs-acworth-ga/" },
       { label: "Google reviews", value: "https://g.page/r/CdoR5j1hEiToEBM" },
     ],
     address: { city: "Acworth", state: "GA", country: "USA" },
@@ -79,6 +129,7 @@ export const CARDS: Card[] = [
     textNumber: "+14702232206",
     website: "https://iqinstalls.com",
     accent: "#1a5fa8",
+    theme: "iq-installs",
   },
   {
     slug: "ann",
@@ -93,7 +144,6 @@ export const CARDS: Card[] = [
       { label: "IQ Installs Instagram", value: "https://www.instagram.com/iqinstalls/" },
       { label: "IQ Installs Facebook", value: "https://www.facebook.com/profile.php?id=61591252531405" },
       { label: "IQ Installs LinkedIn", value: "https://www.linkedin.com/company/iq-installs/" },
-      { label: "Nextdoor", value: "https://nextdoor.com/page/iq-installs-acworth-ga/" },
       { label: "Google reviews", value: "https://g.page/r/CdoR5j1hEiToEBM" },
     ],
     address: { city: "Acworth", state: "GA", country: "USA" },
@@ -101,6 +151,7 @@ export const CARDS: Card[] = [
     textNumber: "+14702232206",
     website: "https://iqinstalls.com",
     accent: "#1a5fa8",
+    theme: "iq-installs",
   },
 ];
 

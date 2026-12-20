@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CARDS, fullName, getCard } from "@/lib/cards";
+import { CARDS, THEMES, fullName, getCard } from "@/lib/cards";
+import ThemedCard from "./themed";
 
 // The web card. An iPhone with the PV Card App Clip never lands here from a tag: iOS
 // opens the clip instead. Android phones, older iPhones and anyone opening the link in a
@@ -71,11 +72,12 @@ const CSS = `
 export default async function CardPage({ params }: { params: Promise<{ slug: string }> }) {
   const card = getCard((await params).slug);
   if (!card) notFound();
+  if (card.theme) return <ThemedCard card={card} theme={THEMES[card.theme]} />;
   const role = [card.jobTitle, card.organization].filter(Boolean).join(", ");
   const accent = card.accent ?? "#17150e";
 
   return (
-    <div className="pvc" id="pvc" style={{ ["--pvc-accent" as string]: accent, ["--pvc-ink" as string]: inkFor(accent) }}>
+    <div className="pvc" id="pvc" suppressHydrationWarning style={{ ["--pvc-accent" as string]: accent, ["--pvc-ink" as string]: inkFor(accent) }}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       {/* The iPhone preview sheet's checkmark closes without saving, so iPhones get a line
           that names the right button. The App Clip makes this unnecessary where it runs. */}
