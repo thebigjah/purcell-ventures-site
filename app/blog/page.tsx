@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "when-not-to-use-ai-for-a-business-task",
+    title: "When not to use AI for a business task",
+    excerpt: "Some tasks belong with you and nobody else. Here are three tests based on Anthropic's AI Fluency framework that show you which ones, plus a check you can run on your own task list this week.",
+    date: "December 20, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "using-ai-to-turn-customer-reviews-into-a-to-do-list",
     title: "Using AI to turn customer reviews into a to-do list",
     excerpt: "Your Google, Yelp and Facebook reviews already tell you what customers want you to change. Here is how to have an AI tool sort them into a short fix list, and how to check its work before you act on it.",
