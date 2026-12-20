@@ -121,6 +121,14 @@ export default function ThemedCard({ card, theme }: { card: Card; theme: Theme }
         <a className="save" href={`/c/${card.slug}/contact.vcf`}>Add to contacts</a>
         <p className="hint hint-ios">On the card that opens, scroll down and tap Create New Contact.</p>
         <p className="hint hint-android">When the download finishes, tap Open to add it to Contacts.</p>
+        {/* Android only: start the download once per phone, so the person goes straight to
+            Open and Save. Never on iPhone, where it opens the preview whose checkmark only
+            closes; iPhones get the App Clip instead. The button stays as the fallback. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){if(!/Android/i.test(navigator.userAgent))return;var K="pvc-auto-${card.slug}";try{if(localStorage.getItem(K))return;localStorage.setItem(K,"1")}catch(e){return}setTimeout(function(){var f=document.createElement("iframe");f.style.display="none";f.src="/c/${card.slug}/contact.vcf";document.body.appendChild(f)},700)})()`,
+          }}
+        />
 
         <h2>Reach {card.givenName}</h2>
         {card.textNumber && (
