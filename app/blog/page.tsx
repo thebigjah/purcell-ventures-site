@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "year-end-ai-checklist-small-business",
+    title: "Year-end AI checklist for small businesses",
+    excerpt: "Before the new year, list every AI tool your business pays for and cancel the ones nobody uses for a specific job. Then tighten your privacy settings and run one small AI test in January with a set end date.",
+    date: "December 21, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "when-not-to-use-ai-for-a-business-task",
     title: "When not to use AI for a business task",
     excerpt: "Some tasks belong with you and nobody else. Here are three tests based on Anthropic's AI Fluency framework that show you which ones, plus a check you can run on your own task list this week.",
