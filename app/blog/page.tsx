@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "how-local-business-owners-decide-to-hire-web-help",
+    title: "How local business owners decide to hire web help",
+    excerpt: "Running Purcell Ventures as a first-year student at Alabama has shown me what local owners weigh before they hire help with a website. Here is what they look for, and what you can check on your own site this week.",
+    date: "December 22, 2026",
+    readingTime: "4 min read",
+    category: "Business",
+  },
+  {
     slug: "year-end-ai-checklist-small-business",
     title: "Year-end AI checklist for small businesses",
     excerpt: "Before the new year, list every AI tool your business pays for and cancel the ones nobody uses for a specific job. Then tighten your privacy settings and run one small AI test in January with a set end date.",
