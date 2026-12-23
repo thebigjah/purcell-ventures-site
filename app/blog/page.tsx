@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "website-looks-abandoned-how-to-fix",
+    title: "Signs your website looks abandoned and how to fix them",
+    excerpt: "An old copyright year, an events page full of past dates and last season's specials can make an open business look closed. Here is where to find each one in your site editor and how to fix it.",
+    date: "December 23, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "how-local-business-owners-decide-to-hire-web-help",
     title: "How local business owners decide to hire web help",
     excerpt: "Running Purcell Ventures as a first-year student at Alabama has shown me what local owners weigh before they hire help with a website. Here is what they look for, and what you can check on your own site this week.",
