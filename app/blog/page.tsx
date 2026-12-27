@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "how-ssl-certificates-renew",
+    title: "How SSL certificates renew and why renewal fails",
+    excerpt: "Your SSL certificate has an expiration date, and software at your web host has to replace it in time. Here are the settings that stop a renewal and a check you can do in Chrome.",
+    date: "December 27, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "website-looks-abandoned-how-to-fix",
     title: "Signs your website looks abandoned and how to fix them",
     excerpt: "An old copyright year, an events page full of past dates and last season's specials can make an open business look closed. Here is where to find each one in your site editor and how to fix it.",
