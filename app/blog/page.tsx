@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "sell-gift-cards-on-your-website-before-the-holidays",
+    title: "Sell gift cards on your website before the holidays",
+    excerpt: "Your point of sale system may already include digital gift cards. Here is how to turn them on, link them from your website, and test them before holiday shoppers arrive.",
+    date: "December 30, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "how-ssl-certificates-renew",
     title: "How SSL certificates renew and why renewal fails",
     excerpt: "Your SSL certificate has an expiration date, and software at your web host has to replace it in time. Here are the settings that stop a renewal and a check you can do in Chrome.",
