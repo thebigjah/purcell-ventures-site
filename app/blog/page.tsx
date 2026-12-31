@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "google-search-console-setup-small-business",
+    title: "Google Search Console setup for a small business site",
+    excerpt: "Google Search Console is a free tool that shows which searches bring up your site and which pages Google has skipped. Here is how to set it up and which three reports to open first.",
+    date: "December 31, 2026",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "sell-gift-cards-on-your-website-before-the-holidays",
     title: "Sell gift cards on your website before the holidays",
     excerpt: "Your point of sale system may already include digital gift cards. Here is how to turn them on, link them from your website, and test them before holiday shoppers arrive.",
