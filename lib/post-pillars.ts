@@ -4,6 +4,7 @@
 // their pillar in the body instead.
 
 export const POST_PILLAR: Record<string, { href: string; title: string }> = {
+  "/blog/what-does-an-ai-consultant-do-for-a-small-business": { href: "/ai-consulting", title: "AI consulting in Alabama" },
   "/blog/121-businesses-near-campus": { href: "/ai-for-small-business", title: "AI for small business" },
   "/blog/agents-that-cannot-fix-what-they-find": { href: "/ai-automation", title: "AI automation for small businesses" },
   "/blog/ai-augmented-sales-rep-day": { href: "/ai-consulting", title: "AI consulting in Alabama" },
@@ -44,6 +45,7 @@ export const POST_PILLAR: Record<string, { href: string; title: string }> = {
 
 // Post titles for the pillar pages' reading lists, copied from app/blog/page.tsx.
 export const POST_TITLE: Record<string, string> = {
+  "/blog/what-does-an-ai-consultant-do-for-a-small-business": "What does an AI consultant do for a small business?",
   "/blog/121-businesses-near-campus": "121 businesses near campus, and what a phone can find",
   "/blog/agents-that-cannot-fix-what-they-find": "I built agents that cannot fix what they find",
   "/blog/ai-augmented-sales-rep-day": "What a day looks like for an AI-augmented sales rep",

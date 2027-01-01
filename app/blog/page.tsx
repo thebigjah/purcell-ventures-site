@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "what-does-an-ai-consultant-do-for-a-small-business",
+    title: "What does an AI consultant do for a small business?",
+    excerpt: "See what an AI consultant works on, using review replies at a salon as an example. You can run the first step yourself this week with your Sent folder.",
+    date: "January 1, 2027",
+    readingTime: "5 min read",
+    category: "Guide",
+  },
+  {
     slug: "google-search-console-setup-small-business",
     title: "Google Search Console setup for a small business site",
     excerpt: "Google Search Console is a free tool that shows which searches bring up your site and which pages Google has skipped. Here is how to set it up and which three reports to open first.",
