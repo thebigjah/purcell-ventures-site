@@ -20,6 +20,14 @@ interface Post {
 
 const POSTS: Post[] = [
   {
+    slug: "what-is-ai-automation-vs-regular-automation",
+    title: "What is AI automation vs. regular automation?",
+    excerpt: "See how a Gmail filter and an AI model handle the same customer email. Then test AI on ten of your own old emails before you pay for a tool.",
+    date: "January 2, 2027",
+    readingTime: "4 min read",
+    category: "Guide",
+  },
+  {
     slug: "what-does-an-ai-consultant-do-for-a-small-business",
     title: "What does an AI consultant do for a small business?",
     excerpt: "See what an AI consultant works on, using review replies at a salon as an example. You can run the first step yourself this week with your Sent folder.",
